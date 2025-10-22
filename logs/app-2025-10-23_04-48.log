@@ -1,0 +1,5 @@
+2025-10-23 04:48:00.022 INFO  [scheduling-1] c.l.b.external.log_send.DummyLogTask - Heartbeat: log rotation trigger at 2025-10-23T04:48:00.022880800
+2025-10-23 04:48:20.009 INFO  [scheduling-1] c.l.b.e.log_send.LogSendClient - path signature : .\logs\app-2025-10-23_04-47.log
+2025-10-23 04:48:20.009 INFO  [scheduling-1] c.l.b.e.log_send.LogSendClient - Uploading .\logs\app-2025-10-23_04-47.log to s3://temp-prob-bank-storage/locauto-logging/2025/10/23/04/app-2025-10-23_04-47.log
+2025-10-23 04:48:20.019 WARN  [scheduling-1] com.amazonaws.util.Base64 - JAXB is unavailable. Will fallback to SDK implementation which may be less performant.If you are using Java 9+, you will need to include javax.xml.bind:jaxb-api as a dependency.
+2025-10-23 04:48:20.303 INFO  [scheduling-1] c.l.b.e.log_send.LogSendClient - Shipped and removed local file: .\logs\app-2025-10-23_04-47.log

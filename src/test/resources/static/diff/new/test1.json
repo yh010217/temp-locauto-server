@@ -1,0 +1,9 @@
+{
+  "name": "Alice",
+  "age": 26,
+  "tags": ["A", "C", "D"],
+  "info": {
+    "city": "San Francisco",
+    "email": "alice@example.com"
+  }
+}
