@@ -28,6 +28,8 @@ out/
 
 **/src/main/resources/application.yml
 
+/logs/**
+
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
