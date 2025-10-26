@@ -1,6 +1,0 @@
-2025-10-23 04:50:00.012 INFO  [scheduling-1] c.l.b.external.log_send.DummyLogTask - Heartbeat: log rotation trigger at 2025-10-23T04:50:00.012178200
-2025-10-23 04:50:06.017 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2025-10-23 04:50:06.271 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2025-10-23 04:50:08.390 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-10-23 04:50:08.392 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2025-10-23 04:50:08.404 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
