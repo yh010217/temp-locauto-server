@@ -3,6 +3,9 @@ plugins {
     id 'org.springframework.boot' version '3.4.3'
     id 'io.spring.dependency-management' version '1.1.7'
 }
+configurations.all {
+    exclude group: "commons-logging", module: "commons-logging"
+}
 
 group = 'com.locauto'
 version = '0.0.1-SNAPSHOT'
@@ -49,6 +52,8 @@ dependencies {
     //aws lambda
     implementation 'software.amazon.awssdk:lambda:2.31.21'
     implementation 'software.amazon.awssdk:netty-nio-client:2.31.21'
+    //aws sqs
+    implementation 'software.amazon.awssdk:sqs:2.31.21'
 
     // https://mvnrepository.com/artifact/software.amazon.awssdk/s3
 //    implementation 'software.amazon.awssdk:s3:2.31.21'
