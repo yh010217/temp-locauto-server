@@ -2,6 +2,8 @@ package com.locauto.backend.external.translate.dto;
 import java.util.List;
 import java.util.Map;
 
+import com.locauto.backend.domain.asset.application.dto.table.localize.selected.ProjectInfoToLocalize;
+
 import lombok.Builder;
 import lombok.Getter;
 
@@ -18,6 +20,19 @@ public class TranslateRequestData {
 		this.targetLanguage = targetLanguage;
 		this.tone = tone;
 		this.sourceItems = sourceItems;
+	}
+
+	public static TranslateRequestData fromInfo(
+		ProjectInfoToLocalize projectInfo,
+		String targetLanguage,
+		List<SourceItem> sourceItems
+	) {
+		return TranslateRequestData.builder()
+			.brandDescription(projectInfo.getDescription())
+			.targetLanguage(targetLanguage)
+			.tone("neutral") // 고정값, 추후 확장 가능
+			.sourceItems(sourceItems)
+			.build();
 	}
 
 	public InputDataWithGlossary toInputDataWithGlossary(Map<String, String> glossaries) {
