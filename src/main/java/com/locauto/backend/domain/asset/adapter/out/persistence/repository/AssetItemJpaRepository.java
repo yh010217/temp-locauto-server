@@ -80,4 +80,13 @@ public interface AssetItemJpaRepository extends JpaRepository<AssetItemJpaEntity
 			AND a.enabled = true
 		""")
 	List<AssetItemJpaEntity> findEnableAllByIdsAndProject(List<Long> rowIds, ProjectJpaEntity project);
+
+	@Query("""
+			SELECT a
+			FROM AssetItemJpaEntity a
+			WHERE a.label IN :labels
+			AND a.project = :project
+			AND a.enabled = true
+		""")
+	List<AssetItemJpaEntity> findEnableAllByLabelsAndProject(List<String> labels, ProjectJpaEntity projectJpa);
 }

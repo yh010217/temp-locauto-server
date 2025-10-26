@@ -30,6 +30,7 @@ import com.locauto.backend.domain.asset.application.port.out.TableRepository;
 import com.locauto.backend.domain.project.adapter.out.persistence.project.entity.ProjectJpaEntity;
 import com.locauto.backend.domain.project.adapter.out.persistence.project.repository.ProjectJpaRepository;
 import com.locauto.backend.domain.project.domain.Project;
+import com.locauto.backend.temp.localize.entity.function.LocalizedItem;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -145,6 +146,39 @@ public class TableRepositoryAdapter implements TableRepository {
 			boolean enabled = condition.getStatus() == AssetItemStatus.ACTIVE;
 			return assetItemJpaRepository.getCountByCondition(projectJpa, enabled);
 		}
+	}
+
+	@Override
+	public void saveTranslatedRequest(List<LocalizedItem> localizedItems, Language language, Project project) {
+		ProjectJpaEntity projectJpa = projectJpaRepository.findById(project.getProjectId()).get();
+		List<String> labels = localizedItems.stream()
+			.map(LocalizedItem::getLabel)
+			.toList();
+		List<AssetItemJpaEntity> assetItems = assetItemJpaRepository
+			.findEnableAllByLabelsAndProject(labels, projectJpa);
+		List<Long> assetItemIds = assetItems.stream()
+			.map(AssetItemJpaEntity::getId)
+			.toList();
+
+		Map<String, AssetItemJpaEntity> labelAssetItemMap = assetItems.stream()
+			.collect(Collectors.toMap(AssetItemJpaEntity::getLabel, Function.identity()));
+		Map<String, LocalizedItem> labelLocalizedItemMap = localizedItems.stream()
+			.collect(Collectors.toMap(LocalizedItem::getLabel, Function.identity()));
+		List<TranslationJpaEntity> translationJpaEntities
+			= translationJpaRepository.findByAssetItemIdsAndLanguage(assetItemIds, language);
+		List<TranslationJpaEntity> newTranslations = new ArrayList<>();
+		for(TranslationJpaEntity existingTranslation : translationJpaEntities) {
+			existingTranslation.setEnabled(false);
+			AssetItemJpaEntity assetItemJpa = existingTranslation.getAssetItem();
+			LocalizedItem localizedItem = labelLocalizedItemMap.get(assetItemJpa.getLabel());
+			TranslationJpaEntity newTranslation = TranslationJpaEntity.builder()
+				.assetItem(assetItemJpa).language(language)
+				.translated(localizedItem.getTranslatedText())
+				.build();
+			newTranslations.add(newTranslation);
+		}
+		translationJpaRepository.saveAll(translationJpaEntities);
+		translationJpaRepository.saveAll(newTranslations);
 	}
 
 	@Override

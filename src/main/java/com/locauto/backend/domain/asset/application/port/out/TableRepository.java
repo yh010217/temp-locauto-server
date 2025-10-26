@@ -13,6 +13,7 @@ import com.locauto.backend.domain.asset.application.model.NotTranslatedItems;
 import com.locauto.backend.domain.asset.application.model.RowUpdateModel;
 import com.locauto.backend.domain.asset.application.model.TranslateSaveUnit;
 import com.locauto.backend.domain.project.domain.Project;
+import com.locauto.backend.temp.localize.entity.function.LocalizedItem;
 
 public interface TableRepository {
 	List<AssetWithTranslationModel> getAssetItemsWithTranslations(TableListCommand tableCommand, Project project,
@@ -32,6 +33,8 @@ public interface TableRepository {
 
 	void saveSelectedTranslatedText(List<TranslateSaveUnit> translatedTextList, List<Long> rowIds,
 		List<Language> languages, Project project);
+
+	void saveTranslatedRequest(List<LocalizedItem> localizedItems, Language language,Project project);
 
 	NotTranslatedItems findNotTranslatedAssetItems
 		(List<AssetItemModel> assetItems, List<Language> languages, Project project);
