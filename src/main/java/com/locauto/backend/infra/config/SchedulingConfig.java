@@ -1,4 +1,4 @@
-package com.locauto.backend.external.config;
+package com.locauto.backend.infra.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
